@@ -1,132 +1,42 @@
-import { motion, useInView } from "framer-motion";
-import { useEffect, useState, useRef } from "react";
-import { MOCK_DATA } from "../lib/data";
-import avatarImg from "../assets/avatar.jpg";
-import "./About.css";
+import { Braces, Layers, Laptop, Server } from "lucide-react";
+import avatar from "../assets/avatar.jpg";
+import Reveal from "./Reveal";
 
-const stats = [
-  { target: 2,  suffix: "+", label: "Years Experience" },
-  { target: 5, suffix: "+", label: "Projects Completed" },
-  { target: 32, suffix: "%", label: "Conversion Inc." },
-  { target: 24, suffix: "h", label: "Turnaround" },
-];
-
-function About() {
-  const [text, setText] = useState("");
-  const [counts, setCounts] = useState(stats.map(() => 0));
-  const fullText = `Hi I'm ${MOCK_DATA.developer.name}`;
-  const sectionRef = useRef(null);
-  const hasStarted = useRef(false);
-  const isInView = useInView(sectionRef, { once: false, margin: "0px" });
-
-  useEffect(() => {
-    if (!isInView) {
-      setText("");
-      setCounts(stats.map(() => 0));
-      hasStarted.current = false;
-      return;
-    }
-    if (hasStarted.current) return;
-    hasStarted.current = true;
-
-    let index = 0;
-    const typeInterval = setInterval(() => {
-      index++;
-      setText(fullText.slice(0, index));
-      if (index >= fullText.length) clearInterval(typeInterval);
-    }, 80);
-
-    const countIntervals = stats.map((stat, i) => {
-      const duration = 1500;
-      const steps = stat.target;
-      const stepTime = Math.floor(duration / steps);
-      let current = 0;
-      const interval = setInterval(() => {
-        current++;
-        setCounts((prev) => {
-          const next = [...prev];
-          next[i] = current;
-          return next;
-        });
-        if (current >= stat.target) clearInterval(interval);
-      }, stepTime);
-      return interval;
-    });
-
-    return () => {
-      clearInterval(typeInterval);
-      countIntervals.forEach(clearInterval);
-    };
-  }, [isInView, fullText]);
+function About({ developer, projectCount }) {
+  const details = [
+    { icon: Layers, value: projectCount ?? 0, label: "Projects with live demos", href: "#projects" },
+    { icon: Laptop, value: "Frontend", label: "Responsive web interfaces", href: "#expertise" },
+    { icon: Braces, value: "Full stack", label: "From interface to API", href: "#expertise" },
+    { icon: Server, value: "Backend", label: "APIs and databases", href: "#expertise" },
+  ];
 
   return (
-    <section id="about" ref={sectionRef} className="about">
+    <section id="about" className="about-section layout" aria-labelledby="about-heading">
       <div className="about-inner">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.5 }}
-          className="about-tag-wrap"
-        >
-          <span className="section-tag">{'// ABOUT'}</span>
-        </motion.div>
-
+        <Reveal as="p" className="section-eyebrow">About</Reveal>
         <div className="about-grid">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="about-image-col"
-          >
-            <div className="about-image-frame">
-              <div className="about-image-border"></div>
-              <img
-                src={avatarImg}
-                alt={MOCK_DATA.developer.name}
-                className="about-avatar"
-              />
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="about-content-col"
-          >
-            <h3 className="about-greeting">
-              {text}
-              <motion.span
-                animate={{ opacity: [1, 0] }}
-                transition={{ repeat: Infinity, duration: 0.8, ease: "linear" }}
-                className="about-cursor"
-              >
-                |
-              </motion.span>
-            </h3>
-
-            <h4 className="about-role">A Full Stack Developer</h4>
-
-            <p className="about-bio">
-              {MOCK_DATA.developer.about} I specialize in architecting software
-              that bridges the gap between complex engineering and beautiful,
-              intuitive user experiences.
+          <Reveal className="about-copy">
+            <h2 id="about-heading" className="gradient-text">Hi, I’m {developer.name}<span aria-hidden="true">|</span></h2>
+            <h3>A Full Stack Developer</h3>
+            <p>
+              I build web applications across the frontend and backend. My work includes
+              a hospital management platform, an online storefront, and a task planner.
+              I like working on the whole experience, from how people move through an
+              interface to how the application handles their data.
             </p>
-
-            <div className="about-stats">
-              {stats.map((stat, i) => (
-                <div key={i} className="stat-item">
-                  <div className="stat-value">
-                    {counts[i]}{stat.suffix}
-                  </div>
-                  <div className="stat-label">{stat.label}</div>
-                </div>
-              ))}
-            </div>
-          </motion.div>
+          </Reveal>
+          <Reveal className="about-photo" delay={0.12}>
+            <img src={avatar} alt={developer.name} width="810" height="1080" loading="lazy" />
+          </Reveal>
+        </div>
+        <div className="about-details">
+          {details.map(({ icon: Icon, value, label, href }, index) => (
+            <Reveal as="a" key={label} href={href} className="about-detail" delay={(index % 2) * 0.1}>
+              <span className="about-detail-icon"><Icon size={19} aria-hidden="true" /></span>
+              <strong>{value}</strong>
+              <span>{label}</span>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>

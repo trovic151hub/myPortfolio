@@ -1,6 +1,6 @@
 export const MOCK_DATA = {
   developer: {
-    name: "Ogedengbe Victor",
+    name: "Victor Adeyimika",
     displayName: "Vic",
     title: "Full Stack Developer",
     bio: "I build exceptional digital experiences that are fast, accessible, and visually stunning.",
@@ -28,11 +28,11 @@ export const MOCK_DATA = {
   skills: [
     {
       category: "Frontend",
-      items: ["React", "TypeScript", "Next.js", "Tailwind CSS", "Framer Motion", "Zustand"],
+      items: ["React", "JavaScript", "Tailwind CSS", "TypeScript", "Next.js", "Framer Motion", "Zustand"],
     },
     {
       category: "Backend",
-      items: ["Node.js", "Express", "PostgreSQL", "Prisma", "REST APIs", "GraphQL"],
+      items: ["Node.js", "Express", "Python", "PostgreSQL", "Prisma", "REST APIs", "GraphQL"],
     },
     {
       category: "Tools & DevOps",
@@ -42,19 +42,32 @@ export const MOCK_DATA = {
   projects: [
     {
       id: "1",
-      title: "Skiova - Skincare E-commerce",
+      title: "Pearl Skin Care",
+      category: "Skincare e-commerce",
       description:
-        "A sleek skincare product e-commerce website with a clean shopping experience, product listings, and a polished UI crafted for conversions.",
+        "An online storefront for a skincare and wellness brand. Shoppers can browse collections, view product details, and add items to their cart. A customer dashboard keeps past orders easy to find.",
+      preview: {
+        src: "/projects/skinova.webp",
+        alt: "Pearl Skin Care storefront homepage",
+      },
+      highlights: ["Product categories", "Shopping cart", "Customer order dashboard"],
       image: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=800&q=80",
       tech: ["HTML", "Tailwind CSS", "JavaScript"],
       github: "https://github.com/trovic151hub/GlowUp",
-      live: "https://skinova-glow.vercel.app/",
+      live: "https://pearlskincare.vercel.app/",
     },
     {
       id: "2",
-      title: "Medcore - Healthcare Management Platform",
+      title: "MedCore",
+      category: "Healthcare management platform",
+      featured: true,
       description:
-        "A centralized healthcare platform enabling patients and providers to manage appointments, patient records, and medical services — reducing manual processes and improving workflow efficiency.",
+        "A hospital management platform with dedicated workspaces for patients and staff. Patients can book appointments through a self-service portal, while staff can manage patient records and coordinate care.",
+      preview: {
+        src: "/projects/medcore.webp",
+        alt: "MedCore hospital management homepage",
+      },
+      highlights: ["Appointment booking", "Patient records", "Patient self-service portal"],
       image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&q=80",
       tech: ["React", "JavaScript", "Tailwind CSS", "Python"],
       github: "https://github.com/trovic151hub/OOP",
@@ -62,13 +75,35 @@ export const MOCK_DATA = {
     },
     {
       id: "3",
-      title: "TaskFlow - Todo & Task Manager",
+      title: "Tendril",
+      category: "Productivity app",
       description:
-        "A lightweight and responsive task management web application designed to help users organize daily activities efficiently. Features Google authentication, a minimal UI, and seamless task creation — built for speed and usability.",
+        "A personal task planner for keeping track of everyday work. Users can sign in with Google, set due dates, search their tasks, and mark several tasks complete at once.",
+      preview: {
+        src: "/projects/taskflow.webp",
+        alt: "Tendril task planner sign-in screen",
+      },
+      highlights: ["Google sign-in", "Due dates and search", "Bulk task actions"],
       image: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=800&q=80",
-      tech: ["React", "Node.js", "Tailwind CSS"],
+      tech: ["React", "Firebase", "Vite"],
       github: "https://github.com/trovic151hub/todo",
       live: "https://todo-pi-azure.vercel.app/",
+    },
+    {
+      id: "estatevita",
+      title: "Estatevita",
+      category: "Real estate website",
+      description:
+        "A real estate website for finding homes to buy or rent in Lagos and beyond. Visitors can browse featured listings, explore neighborhoods, and narrow their search by location, price, and property type.",
+      preview: {
+        src: "/projects/estatevita.webp",
+        alt: "Estatevita homepage with a property search and a modern home",
+      },
+      highlights: ["Sale and rental listings", "Neighborhood previews", "Location and price filters"],
+      tech: ["HTML", "Tailwind CSS", "JavaScript", "GSAP"],
+      collaborators: [{ name: "Egbeyemi Boluwatife", url: "https://egbeyemibolu.vercel.app/" }],
+      github: "https://github.com/trovic151hub/real-estate",
+      live: "https://real-estate-omega-rust.vercel.app/",
     },
     {
       id: "4",
